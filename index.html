@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SmartBus Tracker - Real-time public transport tracking with live GPS, route planning, and ticket booking.">
+    <title>SmartBus Tracker | Real-Time Public Transport Tracking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Notification Popup -->
+    <div class="notification-popup" id="notificationPopup">
+        <div class="notification-icon">🚌</div>
+        <div class="notification-content">
+            <strong>Bus Arriving!</strong>
+            <p>Route 42X arriving at Central Station in 2 min</p>
+        </div>
+        <button class="notification-close" id="notificationClose" aria-label="Close notification">&times;</button>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <a href="#" class="logo" id="logo">
+                <span class="logo-icon"><i class="fas fa-bus-simple"></i></span>
+                <span class="logo-text">Smart<span class="logo-highlight">Bus</span> Tracker</span>
+            </a>
+            <nav class="nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active" data-section="hero"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#live-tracking" class="nav-link" data-section="live-tracking"><i class="fas fa-satellite-dish"></i> Live Tracking</a></li>
+                    <li><a href="#routes" class="nav-link" data-section="routes"><i class="fas fa-route"></i> Routes</a></li>
+                    <li><a href="#tickets" class="nav-link" data-section="tickets"><i class="fas fa-ticket"></i> Tickets</a></li>
+                    <li><a href="#contact" class="nav-link" data-section="contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="hero-badge"><i class="fas fa-bolt"></i> Real-Time Tracking</span>
+                <h1>Track Your Bus <br><span class="gradient-text">In Real Time</span></h1>
+                <p class="hero-description">Experience the future of public transport. Live GPS tracking, smart routes, and instant ticket booking — all in one place.</p>
+                <div class="hero-buttons">
+                    <a href="#live-tracking" class="btn btn-primary" id="heroTrackBtn"><i class="fas fa-location-crosshairs"></i> Track My Bus</a>
+                    <a href="#routes" class="btn btn-outline" id="heroRoutesBtn"><i class="fas fa-map-signs"></i> View Routes</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="500">0</span>+
+                        <span class="hero-stat-label">Active Buses</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="120">0</span>+
+                        <span class="hero-stat-label">Routes</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="hero-stat-number" data-count="50000">0</span>+
+                        <span class="hero-stat-label">Daily Riders</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-map-preview">
+                    <div class="map-placeholder-hero">
+                        <div class="map-grid"></div>
+                        <div class="map-route-line"></div>
+                        <div class="map-bus-icon-hero">🚍</div>
+                        <div class="map-pin map-pin-start">📍</div>
+                        <div class="map-pin map-pin-end">🏁</div>
+                        <div class="map-pulse-ring"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Tracking Section -->
+    <section class="section live-tracking" id="live-tracking">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-satellite-dish"></i> Live Tracking</span>
+                <h2>Real-Time Bus <span class="gradient-text">Location</span></h2>
+                <p>Track your bus with GPS precision. Know exactly where your bus is and when it arrives.</p>
+            </div>
+
+            <div class="tracking-grid">
+                <!-- Map Area -->
+                <div class="map-container glass-card">
+                    <div class="map-header">
+                        <div class="map-title">
+                            <i class="fas fa-map-location-dot"></i> Live Map View
+                        </div>
+                        <div class="map-controls">
+                            <button class="map-control-btn" id="mapZoomIn" aria-label="Zoom In"><i class="fas fa-plus"></i></button>
+                            <button class="map-control-btn" id="mapZoomOut" aria-label="Zoom Out"><i class="fas fa-minus"></i></button>
+                            <button class="map-control-btn" id="mapFullscreen" aria-label="Fullscreen"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="map-area" id="mapArea">
+                        <div class="map-placeholder-tracking">
+                            <!-- Animated map grid -->
+                            <div class="map-grid-large"></div>
+                            <!-- Road network -->
+                            <svg class="map-roads" viewBox="0 0 800 400" preserveAspectRatio="none">
+                                <path d="M0,200 Q200,100 400,200 T800,200" class="road road-main" />
+                                <path d="M200,0 Q300,200 200,400" class="road road-cross" />
+                                <path d="M600,0 Q500,200 600,400" class="road road-cross" />
+                                <path d="M0,100 L800,100" class="road road-minor" />
+                                <path d="M0,300 L800,300" class="road road-minor" />
+                                <!-- Route path -->
+                                <path d="M80,280 Q200,250 300,180 Q400,120 500,150 Q600,180 720,120" class="route-path" />
+                                <!-- Bus stops on route -->
+                                <circle cx="80" cy="280" r="6" class="stop-dot stop-passed" />
+                                <circle cx="200" cy="240" r="6" class="stop-dot stop-passed" />
+                                <circle cx="300" cy="180" r="6" class="stop-dot stop-current" />
+                                <circle cx="500" cy="150" r="8" class="stop-dot stop-next" />
+                                <circle cx="600" cy="180" r="6" class="stop-dot stop-upcoming" />
+                                <circle cx="720" cy="120" r="6" class="stop-dot stop-upcoming" />
+                            </svg>
+                            <!-- Moving bus -->
+                            <div class="map-bus-animated" id="mapBus">
+                                <div class="bus-pulse"></div>
+                                <span>🚍</span>
+                            </div>
+                            <!-- Location labels -->
+                            <div class="map-label" style="left:5%;top:68%">Central Stn</div>
+                            <div class="map-label" style="left:22%;top:55%">Park Ave</div>
+                            <div class="map-label map-label-current" style="left:34%;top:38%">City Mall</div>
+                            <div class="map-label" style="left:60%;top:32%">Tech Park</div>
+                            <div class="map-label" style="left:72%;top:40%">University</div>
+                            <div class="map-label" style="left:87%;top:24%">Airport</div>
+                            <!-- GPS signal indicator -->
+                            <div class="gps-signal">
+                                <i class="fas fa-satellite"></i>
+                                <span>GPS Active</span>
+                                <div class="signal-bars">
+                                    <div class="bar bar-1"></div>
+                                    <div class="bar bar-2"></div>
+                                    <div class="bar bar-3"></div>
+                                    <div class="bar bar-4"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="map-footer">
+                        <button class="btn btn-primary btn-track" id="trackMyBusBtn">
+                            <i class="fas fa-location-crosshairs"></i> Track My Bus
+                        </button>
+                        <div class="map-legend">
+                            <span class="legend-item"><span class="legend-dot passed"></span> Passed</span>
+                            <span class="legend-item"><span class="legend-dot current"></span> Current</span>
+                            <span class="legend-item"><span class="legend-dot upcoming"></span> Upcoming</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Panel -->
+                <div class="tracking-info">
+                    <!-- Bus Info Card -->
+                    <div class="info-card glass-card" id="busInfoCard">
+                        <div class="info-card-header">
+                            <div class="bus-badge">42X</div>
+                            <div>
+                                <h3>Express Route 42X</h3>
+                                <span class="bus-type"><i class="fas fa-bolt"></i> AC Express</span>
+                            </div>
+                        </div>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <div class="info-icon location-icon">📍</div>
+                                <div>
+                                    <span class="info-label">Current Location</span>
+                                    <span class="info-value">City Mall Junction</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon speed-icon">⚡</div>
+                                <div>
+                                    <span class="info-label">Current Speed</span>
+                                    <span class="info-value">42 km/h</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon next-icon">➡️</div>
+                                <div>
+                                    <span class="info-label">Next Stop</span>
+                                    <span class="info-value">Tech Park</span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon gps-icon">🛰️</div>
+                                <div>
+                                    <span class="info-label">GPS Signal</span>
+                                    <span class="info-value gps-strong">Strong</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div class="loading-card glass-card" id="loadingCard">
+                        <div class="loading-spinner">
+                            <div class="spinner-ring"></div>
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <p>Fetching live data...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timing & Arrival Section -->
+    <section class="section timing-section" id="timing">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-clock"></i> Schedule</span>
+                <h2>Timing & <span class="gradient-text">Arrival</span></h2>
+                <p>Stay informed with real-time departure and arrival updates.</p>
+            </div>
+
+            <div class="timing-grid">
+                <div class="timing-card glass-card" id="departureCard">
+                    <div class="timing-card-icon departure-icon">
+                        <i class="fas fa-plane-departure"></i>
+                    </div>
+                    <div class="timing-card-content">
+                        <span class="timing-label">⏰ Departure Time</span>
+                        <span class="timing-value">09:30 AM</span>
+                        <span class="timing-sub">Central Station</span>
+                    </div>
+                </div>
+
+                <div class="timing-card glass-card" id="arrivalCard">
+                    <div class="timing-card-icon arrival-icon">
+                        <i class="fas fa-plane-arrival"></i>
+                    </div>
+                    <div class="timing-card-content">
+                        <span class="timing-label">📅 Expected Arrival</span>
+                        <span class="timing-value">10:15 AM</span>
+                        <span class="timing-sub">Tech Park Terminal</span>
+                    </div>
+                </div>
+
+                <div class="timing-card glass-card" id="statusCard">
+                    <div class="timing-card-icon status-icon-on-time">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <div class="timing-card-content">
+                        <span class="timing-label">🚦 Status</span>
+                        <span class="timing-value status-on-time">On Time</span>
+                        <span class="timing-sub">No delays reported</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Progress -->
+            <div class="journey-progress glass-card" id="journeyProgress">
+                <h3><i class="fas fa-road"></i> Journey Progress</h3>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 55%"></div>
+                        <div class="progress-bus" id="progressBus" style="left: 55%">🚌</div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>Central Station</span>
+                        <span>55% Complete</span>
+                        <span>Tech Park</span>
+                    </div>
+                </div>
+                <div class="progress-stops">
+                    <div class="progress-stop completed">
+                        <div class="stop-marker"></div>
+                        <span>Central Stn</span>
+                        <small>09:30</small>
+                    </div>
+                    <div class="progress-stop completed">
+                        <div class="stop-marker"></div>
+                        <span>Park Ave</span>
+                        <small>09:38</small>
+                    </div>
+                    <div class="progress-stop active">
+                        <div class="stop-marker"></div>
+                        <span>City Mall</span>
+                        <small>09:48</small>
+                    </div>
+                    <div class="progress-stop">
+                        <div class="stop-marker"></div>
+                        <span>Tech Park</span>
+                        <small>10:02</small>
+                    </div>
+                    <div class="progress-stop">
+                        <div class="stop-marker"></div>
+                        <span>University</span>
+                        <small>10:10</small>
+                    </div>
+                    <div class="progress-stop">
+                        <div class="stop-marker"></div>
+                        <span>Airport</span>
+                        <small>10:15</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- From-To Location Section -->
+    <section class="section search-section" id="search">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-magnifying-glass-location"></i> Search Routes</span>
+                <h2>Plan Your <span class="gradient-text">Journey</span></h2>
+                <p>Enter your starting point and destination to find the best routes.</p>
+            </div>
+
+            <div class="search-card glass-card" id="searchCard">
+                <div class="search-inputs">
+                    <div class="search-input-group">
+                        <div class="input-icon from-icon">📍</div>
+                        <input type="text" id="fromInput" class="search-input" placeholder="From — Enter starting location" autocomplete="off">
+                        <button class="input-action" id="useMyLocation" aria-label="Use my location"><i class="fas fa-crosshairs"></i></button>
+                    </div>
+                    <button class="swap-btn" id="swapBtn" aria-label="Swap locations">
+                        <i class="fas fa-arrow-right-arrow-left fa-rotate-90"></i>
+                    </button>
+                    <div class="search-input-group">
+                        <div class="input-icon to-icon">📍</div>
+                        <input type="text" id="toInput" class="search-input" placeholder="To — Enter destination" autocomplete="off">
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-search" id="searchRouteBtn">
+                    <i class="fas fa-magnifying-glass"></i> Search Route
+                </button>
+
+                <!-- Search Result (shown after search) -->
+                <div class="search-result hidden" id="searchResult">
+                    <div class="result-item">
+                        <i class="fas fa-road"></i>
+                        <div>
+                            <span class="result-label">Distance</span>
+                            <span class="result-value">12.5 km</span>
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <span class="result-label">Estimated Time</span>
+                            <span class="result-value">35 min</span>
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <i class="fas fa-bus"></i>
+                        <div>
+                            <span class="result-label">Available Buses</span>
+                            <span class="result-value">3 buses</span>
+                        </div>
+                    </div>
+                    <div class="result-item">
+                        <i class="fas fa-indian-rupee-sign"></i>
+                        <div>
+                            <span class="result-label">Fare</span>
+                            <span class="result-value">₹35</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Routes Section -->
+    <section class="section routes-section" id="routes">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-route"></i> Routes</span>
+                <h2>Popular <span class="gradient-text">Bus Routes</span></h2>
+                <p>Browse through our extensive network of bus routes across the city.</p>
+            </div>
+
+            <div class="routes-grid">
+                <div class="route-card glass-card" id="route1">
+                    <div class="route-card-header">
+                        <div class="route-number route-blue">42X</div>
+                        <span class="route-tag"><i class="fas fa-bolt"></i> Express</span>
+                    </div>
+                    <h3 class="route-name">🛣️ Central — Airport Line</h3>
+                    <div class="route-stops">
+                        <div class="route-stop-item">📌 Central Station</div>
+                        <div class="route-stop-item">📌 Park Avenue</div>
+                        <div class="route-stop-item">📌 City Mall</div>
+                        <div class="route-stop-item">📌 Tech Park</div>
+                        <div class="route-stop-item">📌 University</div>
+                        <div class="route-stop-item">📌 Airport</div>
+                    </div>
+                    <div class="route-meta">
+                        <span><i class="fas fa-clock"></i> 45 min</span>
+                        <span><i class="fas fa-ruler"></i> 22 km</span>
+                        <span><i class="fas fa-bus"></i> Every 10 min</span>
+                    </div>
+                </div>
+
+                <div class="route-card glass-card" id="route2">
+                    <div class="route-card-header">
+                        <div class="route-number route-purple">15A</div>
+                        <span class="route-tag tag-regular"><i class="fas fa-bus"></i> Regular</span>
+                    </div>
+                    <h3 class="route-name">🛣️ Marina — Hillside Loop</h3>
+                    <div class="route-stops">
+                        <div class="route-stop-item">📌 Marina Beach</div>
+                        <div class="route-stop-item">📌 Harbor Square</div>
+                        <div class="route-stop-item">📌 Old Town</div>
+                        <div class="route-stop-item">📌 Market Road</div>
+                        <div class="route-stop-item">📌 Hillside</div>
+                    </div>
+                    <div class="route-meta">
+                        <span><i class="fas fa-clock"></i> 55 min</span>
+                        <span><i class="fas fa-ruler"></i> 18 km</span>
+                        <span><i class="fas fa-bus"></i> Every 15 min</span>
+                    </div>
+                </div>
+
+                <div class="route-card glass-card" id="route3">
+                    <div class="route-card-header">
+                        <div class="route-number route-green">8B</div>
+                        <span class="route-tag tag-shuttle"><i class="fas fa-shuttle-van"></i> Shuttle</span>
+                    </div>
+                    <h3 class="route-name">🛣️ Station — Tech Hub</h3>
+                    <div class="route-stops">
+                        <div class="route-stop-item">📌 Railway Station</div>
+                        <div class="route-stop-item">📌 Bus Terminal</div>
+                        <div class="route-stop-item">📌 Innovation Hub</div>
+                        <div class="route-stop-item">📌 Tech Hub</div>
+                    </div>
+                    <div class="route-meta">
+                        <span><i class="fas fa-clock"></i> 25 min</span>
+                        <span><i class="fas fa-ruler"></i> 10 km</span>
+                        <span><i class="fas fa-bus"></i> Every 8 min</span>
+                    </div>
+                </div>
+
+                <div class="route-card glass-card" id="route4">
+                    <div class="route-card-header">
+                        <div class="route-number route-orange">27C</div>
+                        <span class="route-tag"><i class="fas fa-bolt"></i> Express</span>
+                    </div>
+                    <h3 class="route-name">🛣️ Suburb — Downtown</h3>
+                    <div class="route-stops">
+                        <div class="route-stop-item">📌 Green Valley</div>
+                        <div class="route-stop-item">📌 Riverside</div>
+                        <div class="route-stop-item">📌 Convention Center</div>
+                        <div class="route-stop-item">📌 Metro Mall</div>
+                        <div class="route-stop-item">📌 Downtown Hub</div>
+                    </div>
+                    <div class="route-meta">
+                        <span><i class="fas fa-clock"></i> 40 min</span>
+                        <span><i class="fas fa-ruler"></i> 20 km</span>
+                        <span><i class="fas fa-bus"></i> Every 12 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bus Stop / Station Info -->
+    <section class="section station-section" id="station">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-location-dot"></i> Stations</span>
+                <h2>Bus Stop <span class="gradient-text">Information</span></h2>
+                <p>View current and upcoming station details for your bus.</p>
+            </div>
+
+            <div class="station-timeline" id="stationTimeline">
+                <div class="timeline-line"></div>
+
+                <div class="station-item passed" id="station1">
+                    <div class="station-marker">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="station-card glass-card">
+                        <div class="station-name">Central Station</div>
+                        <div class="station-time">09:30 AM — Departed</div>
+                        <span class="station-badge badge-passed">✅ Passed</span>
+                    </div>
+                </div>
+
+                <div class="station-item passed" id="station2">
+                    <div class="station-marker">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="station-card glass-card">
+                        <div class="station-name">Park Avenue</div>
+                        <div class="station-time">09:38 AM — Departed</div>
+                        <span class="station-badge badge-passed">✅ Passed</span>
+                    </div>
+                </div>
+
+                <div class="station-item current" id="station3">
+                    <div class="station-marker current-marker">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <div class="station-card glass-card current-card">
+                        <div class="station-name">🏁 City Mall Junction</div>
+                        <div class="station-time">09:48 AM — Now</div>
+                        <span class="station-badge badge-current">🚌 Current Stop</span>
+                    </div>
+                </div>
+
+                <div class="station-item upcoming" id="station4">
+                    <div class="station-marker">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="station-card glass-card">
+                        <div class="station-name">➡️ Tech Park</div>
+                        <div class="station-time">10:02 AM — ETA 14 min</div>
+                        <span class="station-badge badge-upcoming">⏳ Next Stop</span>
+                    </div>
+                </div>
+
+                <div class="station-item upcoming" id="station5">
+                    <div class="station-marker">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="station-card glass-card">
+                        <div class="station-name">➡️ University</div>
+                        <div class="station-time">10:10 AM — ETA 22 min</div>
+                        <span class="station-badge badge-upcoming">⏳ Upcoming</span>
+                    </div>
+                </div>
+
+                <div class="station-item upcoming" id="station6">
+                    <div class="station-marker">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                    <div class="station-card glass-card">
+                        <div class="station-name">🏁 Airport Terminal</div>
+                        <div class="station-time">10:15 AM — ETA 27 min</div>
+                        <span class="station-badge badge-upcoming">🏁 Final Stop</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section class="section tickets-section" id="tickets">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-ticket"></i> Tickets</span>
+                <h2>Book Your <span class="gradient-text">Ticket</span></h2>
+                <p>Quick and easy ticket booking with multiple payment options.</p>
+            </div>
+
+            <div class="tickets-grid">
+                <!-- Ticket Card 1 -->
+                <div class="ticket-card glass-card" id="ticketStandard">
+                    <div class="ticket-ribbon">Popular</div>
+                    <div class="ticket-type">🎟️ Standard Pass</div>
+                    <div class="ticket-route">Central Station → Tech Park</div>
+                    <div class="ticket-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">35</span>
+                    </div>
+                    <div class="ticket-details">
+                        <div class="ticket-detail">
+                            <i class="fas fa-couch"></i>
+                            <span>32 Seats Available</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Next: 09:30 AM</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <i class="fas fa-route"></i>
+                            <span>Route 42X Express</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-book" id="bookStandard">
+                        <i class="fas fa-shopping-cart"></i> Book Now
+                    </button>
+                </div>
+
+                <!-- Ticket Card 2 -->
+                <div class="ticket-card glass-card ticket-premium" id="ticketPremium">
+                    <div class="ticket-ribbon premium-ribbon">Premium</div>
+                    <div class="ticket-type">🎟️ AC Premium</div>
+                    <div class="ticket-route">Central Station → Airport</div>
+                    <div class="ticket-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">75</span>
+                    </div>
+                    <div class="ticket-details">
+                        <div class="ticket-detail">
+                            <i class="fas fa-couch"></i>
+                            <span>18 Seats Available</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Next: 09:45 AM</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <i class="fas fa-route"></i>
+                            <span>Route 42X AC Express</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <i class="fas fa-wifi"></i>
+                            <span>Free WiFi & Charging</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-book" id="bookPremium">
+                        <i class="fas fa-shopping-cart"></i> Book Now
+                    </button>
+                </div>
+
+                <!-- Ticket Card 3 -->
+                <div class="ticket-card glass-card" id="ticketDayPass">
+                    <div class="ticket-type">🎟️ Day Pass</div>
+                    <div class="ticket-route">Unlimited rides — All routes</div>
+                    <div class="ticket-price">
+                        <span class="price-currency">₹</span>
+                        <span class="price-amount">150</span>
+                    </div>
+                    <div class="ticket-details">
+                        <div class="ticket-detail">
+                            <i class="fas fa-infinity"></i>
+                            <span>Unlimited Rides</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <i class="fas fa-clock"></i>
+                            <span>Valid 24 Hours</span>
+                        </div>
+                        <div class="ticket-detail">
+                            <i class="fas fa-route"></i>
+                            <span>All Routes Included</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-book" id="bookDayPass">
+                        <i class="fas fa-shopping-cart"></i> Book Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment Options -->
+            <div class="payment-section glass-card" id="paymentSection">
+                <h3><i class="fas fa-credit-card"></i> Payment Options</h3>
+                <div class="payment-options">
+                    <button class="payment-option" id="payCard">
+                        <div class="payment-icon">💳</div>
+                        <span>Credit / Debit Card</span>
+                    </button>
+                    <button class="payment-option" id="payUPI">
+                        <div class="payment-icon">📱</div>
+                        <span>UPI Payment</span>
+                    </button>
+                    <button class="payment-option" id="payWallet">
+                        <div class="payment-icon">💼</div>
+                        <span>Digital Wallet</span>
+                    </button>
+                    <button class="payment-option" id="payNetbanking">
+                        <div class="payment-icon">🏦</div>
+                        <span>Net Banking</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Success Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content glass-card">
+            <div class="success-animation" id="successAnimation">
+                <div class="checkmark-circle">
+                    <svg class="checkmark-svg" viewBox="0 0 52 52">
+                        <circle class="checkmark-circle-bg" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+            </div>
+            <h2>Booking Confirmed! 🎉</h2>
+            <p>Your ticket has been booked successfully.</p>
+            <div class="modal-ticket-info">
+                <div class="modal-info-row">
+                    <span>Route</span>
+                    <strong>42X Express</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>From</span>
+                    <strong>Central Station</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>To</span>
+                    <strong>Tech Park</strong>
+                </div>
+                <div class="modal-info-row">
+                    <span>Ticket ID</span>
+                    <strong>#SBT-20260407-4821</strong>
+                </div>
+            </div>
+            <button class="btn btn-primary" id="closeModal">
+                <i class="fas fa-check"></i> Done
+            </button>
+        </div>
+    </div>
+
+    <!-- Contact / Footer Section -->
+    <footer class="footer" id="contact">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo footer-logo">
+                        <span class="logo-icon"><i class="fas fa-bus-simple"></i></span>
+                        <span class="logo-text">Smart<span class="logo-highlight">Bus</span> Tracker</span>
+                    </a>
+                    <p>Your smart companion for public transport. Real-time tracking, easy booking, and seamless travel.</p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" id="socialFacebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" id="socialTwitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" id="socialInstagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" id="socialLinkedin" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link" id="socialYoutube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#live-tracking">Live Tracking</a></li>
+                        <li><a href="#routes">Routes</a></li>
+                        <li><a href="#tickets">Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>support@smartbustracker.in</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Transport Bhawan, New Delhi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <p>&copy; 2026 SmartBus Tracker. Made for <span class="gradient-text">Smart Transport System</span>.</p>
+                <p>Designed with ❤️ for a better commute.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Button -->
+    <button class="chatbot-btn" id="chatbotBtn" aria-label="Open chat">
+        <i class="fas fa-comments"></i>
+        <span class="chatbot-badge">1</span>
+    </button>
+
+    <!-- Chatbot Panel -->
+    <div class="chatbot-panel" id="chatbotPanel">
+        <div class="chatbot-header">
+            <div class="chatbot-header-info">
+                <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+                <div>
+                    <strong>SmartBot</strong>
+                    <span class="chatbot-status">Online</span>
+                </div>
+            </div>
+            <button class="chatbot-close" id="chatbotClose" aria-label="Close chat"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="chat-message bot">
+                <div class="chat-bubble">Hi there! 👋 I'm SmartBot. How can I help you today?</div>
+            </div>
+            <div class="chat-message bot">
+                <div class="chat-bubble">You can ask me about routes, schedules, or ticket bookings!</div>
+            </div>
+        </div>
+        <div class="chatbot-input-area">
+            <input type="text" id="chatInput" class="chatbot-input" placeholder="Type your message..." autocomplete="off">
+            <button class="chatbot-send" id="chatSendBtn" aria-label="Send message"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
